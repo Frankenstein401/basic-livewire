@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Livewier;
+
+use Livewire\Component;
+
+new class extends Component {};
+?>
+
+<form wire:submit.prevent="store">
+    <h1>{{ $id }}</h1>
+    <div class="mb-3">
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input wire:model="title" type="text" class="form-control" id=" title">
+            @error('title')
+                <span class="text-danger">{{ $message }}</span>
+            @enderror
+        </div>
+        <div class="mb-3">
+            <label for="formFileSm" class="form-label">Image</label>
+            <input wire:model="image" class="form-control form-control-sm" id="formFileSm" type="file">
+            @error('image')
+                <span class="text-danger">{{ $message }}</span>
+            @enderror
+        </div>
+        <div class="mb-3 d-flex flex-column">
+            <label for="exampleInputEmail1" class="form-label">Content</label>
+            <textarea wire:model="content" name="" id="" rows="3" class="form-control"></textarea>
+            @error('content')
+                <span class="text-danger">{{ $message }}</span>
+            @enderror
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
