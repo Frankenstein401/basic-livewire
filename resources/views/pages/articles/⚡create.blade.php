@@ -46,7 +46,7 @@ new class extends Component {
     <div class="container">
         <div class="p-5">
             <h1 class="text-center">Add article</h1>
-            @livewire('form.formArticle');
+            <livewire:form.formArticle />
         </div>
     </div>
 </div>
